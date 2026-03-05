@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR ESSENCE — Parfum de Luxe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #080808;
+      --deep: #0d0d0d;
+      --card: #111111;
+      --border: rgba(200,170,110,0.18);
+      --gold: #C8AA6E;
+      --gold-light: #e2c98a;
+      --gold-dim: rgba(200,170,110,0.4);
+      --white: #f5f0e8;
+      --muted: rgba(245,240,232,0.45);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.9) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,170,110,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,170,110,0.04) 0%, transparent 60%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-lines::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: 45%;
+      width: 1px;
+      height: 200%;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+      transform: rotate(12deg);
+    }
+
+    .hero-left {
+      padding: 120px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+      display: block;
+    }
+    .hero-subtitle-line {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 48px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-desc {
+      font-size: 0.75rem;
+      line-height: 2;
+      color: var(--muted);
+      max-width: 340px;
+      letter-spacing: 0.08em;
+      margin-bottom: 56px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .btn-primary {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 16px 44px;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary:hover { color: var(--black); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { color: var(--white); border-color: var(--white); }
+
+    .hero-price {
+      margin-top: 48px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .hero-price .amount {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold-light);
+    }
+    .hero-price .currency {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .hero-price .volume {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    /* HERO RIGHT - Bottle Visual */
+    .hero-right {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1.8s ease both;
+      animation-delay: 0.3s;
+    }
+
+    .bottle-scene {
+      position: relative;
+      width: 320px;
+      height: 520px;
+    }
+
+    .bottle-glow {
+      position: absolute;
+      inset: -60px;
+      background: radial-gradient(ellipse at center, rgba(200,170,110,0.12) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .bottle-shape {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 140px;
+      height: 340px;
+    }
+
+    /* SVG bottle */
+    .bottle-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 30px 60px rgba(200,170,110,0.15));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bottle-reflection {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + 180px);
+      transform: translateX(-50%) scaleY(-1);
+      width: 140px;
+      height: 160px;
+      opacity: 0.15;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .bottle-label {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -30%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .bottle-label-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .bottle-label-sub {
+      font-size: 0.4rem;
+      letter-spacing: 0.5em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .floating-note {
+      position: absolute;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      animation: floatNote 8s ease-in-out infinite;
+    }
+    .fn-1 { top: 20%; left: 5%; animation-delay: 0s; }
+    .fn-2 { top: 35%; right: 0%; animation-delay: 2s; }
+    .fn-3 { bottom: 25%; left: 10%; animation-delay: 4s; }
+    .fn-4 { top: 60%; right: 5%; animation-delay: 1s; }
+
+    /* SECTION DIVIDER */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 80px;
+      width: calc(100% - 160px);
+    }
+
+    /* NOTES SECTION */
+    .notes-section {
+      padding: 120px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notes-section::before {
+      content: 'FRAGRANCE';
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 12vw, 14rem);
+      font-weight: 300;
+      color: rgba(200,170,110,0.03);
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .section-tag {
+      font-size: 0.55rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s;
+    }
+    .note-card:hover { border-color: var(--gold-dim); }
+    .note-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .note-card:hover::before { transform: scaleX(1); }
+
+    .note-tier {
+      font-size: 0.5rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .note-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+    .note-desc {
+      font-size: 0.65rem;
+      line-height: 1.9;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .note-number {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(200,170,110,0.06);
+      line-height: 1;
+    }
+
+    /* STORY SECTION */
+    .story-section {
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .story-visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .story-box-main {
+      position: absolute;
+      top: 0; left: 0;
+      right: 60px; bottom: 60px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .story-box-inner {
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse 80% 80% at 30% 40%, rgba(200,170,110,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 60% at 80% 80%, rgba(200,170,110,0.04) 0%, transparent 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-box-text {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(200,170,110,0.12);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .story-box-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 180px; height: 180px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--deep);
+    }
+    .story-box-accent .year {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .story-box-accent .year-label {
+      font-size: 0.5rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .story-content .section-tag { text-align: left; }
+    .story-content .section-title { text-align: left; margin-bottom: 32px; }
+
+    .story-text {
+      font-size: 0.75rem;
+      line-height: 2.2;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-section {
+      padding: 120px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials-section::after {
+      content: '★★★★★';
+      position: absolute;
+      bottom: 40px; right: 80px;
+      font-size: 6rem;
+      color: rgba(200,170,110,0.04);
+      letter-spacing: 0.2em;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 80px;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 48px 36px;
+      transition: border-color 0.4s;
+    }
+    .testimonial-card:hover { border-color: var(--gold-dim); }
+
+    .t-stars {
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+    }
+    .t-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      color: rgba(245,240,232,0.8);
+    }
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .t-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--gold);
+    }
+    .t-name {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .t-location {
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* BUY SECTION */
+    .buy-section {
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .buy-product {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .buy-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .buy-name em { font-style: italic; color: var(--gold-light); }
+
+    .buy-tagline {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .size-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .size-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .size-options {
+      display: flex;
+      gap: 12px;
+    }
+    .size-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 24px;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .size-btn:hover, .size-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .size-btn.active {
+      background: rgba(200,170,110,0.08);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .price-main {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold-light);
+    }
+    .price-currency {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .buy-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .btn-buy {
+      background: var(--gold);
+      border: none;
+      color: var(--black);
+      padding: 20px 48px;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      width: 100%;
+    }
+    .btn-buy:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-wishlist {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 16px 48px;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    .btn-wishlist:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+    .trust-badges {
+      display: flex;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .badge-icon { color: var(--gold); font-size: 0.9rem; }
+
+    /* Buy right - details */
+    .buy-details {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .detail-item {
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-item:last-child { border-bottom: none; }
+    .detail-title {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .detail-text {
+      font-size: 0.7rem;
+      line-height: 2;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .detail-list li {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      padding-left: 20px;
+      position: relative;
+    }
+    .detail-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold-dim);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 60px 80px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50% { transform: translate(-50%, -50%) translateY(-18px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    @keyframes floatNote {
+      0%, 100% { transform: translateY(0); opacity: 0.5; }
+      50% { transform: translateY(-12px); opacity: 0.9; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 24px 32px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 32px 80px; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .story-section { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .buy-section { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 32px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Noir Essence</div>
+    <ul class="nav-links">
+      <li><a href="#fragrance">Fragrance</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#buy">Acquire</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <div class="hero-left">
+      <div class="hero-tag">Édition Limitée · 2025</div>
+      <h1 class="hero-title">
+        Noir<br>
+        <em>Essence</em>
+      </h1>
+      <p class="hero-subtitle-line">Parfum de Luxe</p>
+      <p class="hero-desc">
+        Uma composição ousada que captura a essência da noite — onde madeiras raras se encontram com especiarias orientais, deixando um rastro inesquecível.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#buy" class="btn-primary"><span>Adquirir Agora</span></a>
+        <a href="#fragrance" class="btn-secondary">Explorar Notas</a>
+      </div>
+      <div class="hero-price">
+        <span class="currency">R$</span>
+        <span class="amount">890</span>
+        <span class="volume">· 50ml EDP</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="bottle-scene">
+        <div class="bottle-glow"></div>
+
+        <!-- Floating notes -->
+        <div class="floating-note fn-1">Oud · Sândalo</div>
+        <div class="floating-note fn-2">Pimenta Negra</div>
+        <div class="floating-note fn-3">Âmbar · Almíscar</div>
+        <div class="floating-note fn-4">Bergamota</div>
+
+        <div class="bottle-shape">
+          <svg class="bottle-svg" viewBox="0 0 140 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bottle body -->
+            <defs>
+              <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1a1710" />
+                <stop offset="40%" stop-color="#2a2418" />
+                <stop offset="100%" stop-color="#0d0b07" />
+              </linearGradient>
+              <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(200,170,110,0)" />
+                <stop offset="30%" stop-color="rgba(200,170,110,0.15)" />
+                <stop offset="50%" stop-color="rgba(200,170,110,0.25)" />
+                <stop offset="70%" stop-color="rgba(200,170,110,0.08)" />
+                <stop offset="100%" stop-color="rgba(200,170,110,0)" />
+              </linearGradient>
+              <linearGradient id="goldAccent" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C8AA6E" />
+                <stop offset="100%" stop-color="#8a7040" />
+              </linearGradient>
+            </defs>
+            <!-- Cap -->
+            <rect x="47" y="10" width="46" height="52" rx="2" fill="url(#goldAccent)" />
+            <rect x="50" y="12" width="2" height="48" fill="rgba(255,255,255,0.08)" />
+            <!-- Neck -->
+            <rect x="52" y="62" width="36" height="22" rx="1" fill="url(#goldAccent)" />
+            <!-- Shoulder -->
+            <path d="M52 84 Q30 100 24 120 L116 120 Q110 100 88 84 Z" fill="url(#bottleGrad)" />
+            <!-- Body -->
+            <rect x="22" y="120" width="96" height="190" rx="3" fill="url(#bottleGrad)" />
+            <!-- Shine -->
+            <rect x="22" y="120" width="96" height="190" rx="3" fill="url(#shineGrad)" />
+            <!-- Gold band top -->
+            <rect x="22" y="120" width="96" height="3" fill="url(#goldAccent)" opacity="0.7" />
+            <!-- Gold band bottom -->
+            <rect x="22" y="307" width="96" height="3" fill="url(#goldAccent)" opacity="0.7" />
+            <!-- Label area -->
+            <rect x="30" y="150" width="80" height="100" rx="1" fill="rgba(200,170,110,0.06)" stroke="rgba(200,170,110,0.2)" stroke-width="0.5" />
+            <!-- Label text lines (decorative) -->
+            <rect x="50" y="170" width="40" height="0.5" fill="rgba(200,170,110,0.4)" />
+            <rect x="38" y="188" width="64" height="8" rx="1" fill="rgba(200,170,110,0.08)" />
+            <rect x="44" y="202" width="52" height="6" rx="1" fill="rgba(200,170,110,0.05)" />
+            <rect x="50" y="226" width="40" height="0.5" fill="rgba(200,170,110,0.3)" />
+            <!-- Side highlight -->
+            <rect x="26" y="125" width="4" height="175" rx="2" fill="rgba(255,255,255,0.04)" />
+            <!-- Bottom -->
+            <rect x="22" y="308" width="96" height="4" rx="2" fill="#0d0b07" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FRAGRANCE NOTES -->
+  <section class="notes-section" id="fragrance">
+    <div class="section-header reveal">
+      <div class="section-tag">Composição Olfativa</div>
+      <h2 class="section-title">Notas de<br><em>Fragrância</em></h2>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note-card reveal">
+        <div class="note-number">01</div>
+        <div class="note-tier">Notas de Topo</div>
+        <div class="note-name">Bergamota & Pimenta Negra</div>
+        <p class="note-desc">Uma abertura vibrante e especiada, onde a frescura cítrica da bergamota italiana se encontra com o ardor refinado da pimenta negra — criando a primeira impressão inesquecível.</p>
+      </div>
+      <div class="note-card reveal">
+        <div class="note-number">02</div>
+        <div class="note-tier">Notas de Coração</div>
+        <div class="note-name">Rosa Búlgara & Incenso</div>
+        <p class="note-desc">O coração revela sua complexidade: pétalas de rosa búlgara colhidas ao amanhecer envoltas em voluta de incenso sagrado, criando uma dualidade entre delicadeza e profundidade.</p>
+      </div>
+      <div class="note-card reveal">
+        <div class="note-number">03</div>
+        <div class="note-tier">Notas de Fundo</div>
+        <div class="note-name">Oud & Âmbar Cinzento</div>
+        <p class="note-desc">A assinatura duradoura: madeira de oud envelhecida, âmbar cinzento raro e almíscar branco fusionam-se em uma sillage que persiste horas após a aplicação.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STORY -->
+  <section class="story-section" id="story">
+    <div class="story-visual reveal">
+      <div class="story-box-main">
+        <div class="story-box-inner">
+          <div class="story-box-text">N<br>E</div>
+        </div>
+      </div>
+      <div class="story-box-accent">
+        <div class="year">XII</div>
+        <div class="year-label">Ingredientes Raros</div>
+      </div>
+    </div>
+
+    <div class="story-content reveal">
+      <div class="section-tag">Nossa História</div>
+      <h2 class="section-title">Arte em<br><em>cada gota</em></h2>
+      <p class="story-text">
+        Noir Essence nasceu da obsessão por perfeição olfativa. Cada frasco carrega mais de 400 horas de trabalho artesanal — desde a seleção dos ingredientes mais raros do mundo até o processo de maturação que confere profundidade única à composição.
+      </p>
+      <p class="story-text">
+        Nossa perfumista chefe, formada em Grasse, viaja pessoalmente para selecionar o oud das florestas de Assam, a rosa búlgara do Vale das Rosas e o âmbar cinzento das costas do Oceano Índico.
+      </p>
+
+      <div class="story-stats">
+        <div>
+          <div class="stat-number">400+</div>
+          <div class="stat-label">Horas de Criação</div>
+        </div>
+        <div>
+          <div class="stat-number">12</div>
+          <div class="stat-label">Ingredientes Raros</div>
+        </div>
+        <div>
+          <div class="stat-number">18</div>
+          <div class="stat-label">Meses de Maturação</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="section-header reveal">
+      <div class="section-tag">Quem Usa</div>
+      <h2 class="section-title">Experiências<br><em>Reais</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Nunca imaginei que um perfume pudesse me transportar de forma tão completa. Cada vez que o uso, sinto que carrego algo verdadeiramente extraordinário."</p>
+        <div class="t-author">
+          <div class="t-avatar">A</div>
+          <div>
+            <div class="t-name">Ana Cavalcanti</div>
+            <div class="t-location">São Paulo, BR</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"O rastro que deixa é simplesmente incomparável. Já recebi inúmeros elogios — pessoas que param só para perguntar qual perfume é esse."</p>
+        <div class="t-author">
+          <div class="t-avatar">R</div>
+          <div>
+            <div class="t-name">Rafael Monteiro</div>
+            <div class="t-location">Rio de Janeiro, BR</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Presenteei meu marido e ele literalmente não larga. A qualidade do frasco, do perfume, da embalagem — tudo é um verdadeiro luxo. Vale cada centavo."</p>
+        <div class="t-author">
+          <div class="t-avatar">M</div>
+          <div>
+            <div class="t-name">Marina Ferreira</div>
+            <div class="t-location">Belo Horizonte, BR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BUY SECTION -->
+  <section class="buy-section" id="buy">
+    <div class="buy-product reveal">
+      <div>
+        <div class="buy-name">Noir<br><em>Essence</em></div>
+        <div class="buy-tagline">Parfum de Luxe · Édition Limitée</div>
+      </div>
+
+      <div class="size-selector">
+        <div class="size-label">Selecionar Volume</div>
+        <div class="size-options">
+          <button class="size-btn" onclick="selectSize(this, 590)">30ml</button>
+          <button class="size-btn active" onclick="selectSize(this, 890)">50ml</button>
+          <button class="size-btn" onclick="selectSize(this, 1190)">100ml</button>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <span class="price-currency">R$</span>
+        <span class="price-main" id="priceDisplay">890</span>
+      </div>
+
+      <div class="buy-actions">
+        <button class="btn-buy" onclick="addToCart()">Comprar Agora</button>
+        <button class="btn-wishlist">♡ Adicionar à Lista de Desejos</button>
+      </div>
+
+      <div class="trust-badges">
+        <div class="badge"><span class="badge-icon">✦</span> Frete Grátis</div>
+        <div class="badge"><span class="badge-icon">✦</span> Embalagem Premium</div>
+        <div class="badge"><span class="badge-icon">✦</span> Garantia 30 dias</div>
+      </div>
+    </div>
+
+    <div class="buy-details reveal">
+      <div class="detail-item">
+        <div class="detail-title">Composição</div>
+        <p class="detail-text">Eau de Parfum com concentração de 25% — garantindo fixação de até 12 horas e sillage de longa duração.</p>
+      </div>
+      <div class="detail-item">
+        <div class="detail-title">O Que Está Incluso</div>
+        <ul class="detail-list">
+          <li>Frasco em cristal artesanal com tampa dourada</li>
+          <li>Caixa rígida com acabamento em linho preto</li>
+          <li>Certificado de autenticidade numerado</li>
+          <li>Cartão com nota sobre a composição</li>
+          <li>Amostras exclusivas das próximas edições</li>
+        </ul>
+      </div>
+      <div class="detail-item">
+        <div class="detail-title">Entrega & Pagamento</div>
+        <ul class="detail-list">
+          <li>Frete grátis para todo o Brasil</li>
+          <li>Envio em até 2 dias úteis</li>
+          <li>Parcelamento em até 12x sem juros</li>
+          <li>Troca garantida em 30 dias</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Noir Essence</div>
+    <p class="footer-copy">© 2025 Noir Essence. Todos os direitos reservados.</p>
+    <ul class="footer-links">
+      <li><a href="#">Privacidade</a></li>
+      <li><a href="#">Termos</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Size selector
+    function selectSize(btn, price) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('priceDisplay').textContent = price.toLocaleString('pt-BR');
+    }
+
+    // Add to cart
+    function addToCart() {
+      const btn = document.querySelector('.btn-buy');
+      const original = btn.textContent;
+      btn.textContent = '✦ Adicionado ao Carrinho';
+      btn.style.background = '#1a1a1a';
+      btn.style.color = '#C8AA6E';
+      btn.style.border = '1px solid #C8AA6E';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.border = '';
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
